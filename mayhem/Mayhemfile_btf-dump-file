@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: btf-dump-file
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/btf-dump-file/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/btf-dump-file
+    libfuzzer: true
+    timeout: 10

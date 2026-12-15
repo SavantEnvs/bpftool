@@ -1,0 +1,76 @@
+[49] PTR '(anon)' type_id=1
+[50] TYPEDEF 'fuzz_t' type_id=49
+[51] STRUCT 'fuzz_s' size=16 vlen=2
+	'p' type_id=50 bits_offset=0
+	'q' type_id=49 bits_offset=64
+#ifndef __VMLINUX_H__
+#define __VMLINUX_H__
+
+#ifndef BPF_NO_PRESERVE_ACCESS_INDEX
+#pragma clang attribute push (__attribute__((preserve_access_index)), apply_to = record)
+#endif
+
+#ifndef __ksym
+#define __ksym __attribute__((section(".ksyms")))
+#endif
+
+#ifndef __weak
+#define __weak __attribute__((weak))
+#endif
+
+#ifndef __bpf_fastcall
+#if __has_attribute(bpf_fastcall)
+#define __bpf_fastcall __attribute__((bpf_fastcall))
+#else
+#define __bpf_fastcall
+#endif
+#endif
+
+enum color {
+	RED = 1,
+	GREEN = 2,
+	BLUE = 4,
+};
+
+typedef int (**fuzz_t)[1];
+
+typedef unsigned int __u32;
+
+struct fuzz_s {
+	fuzz_t p;
+	int (**q)[1];
+};
+
+union num {
+	int i;
+	unsigned long long u;
+};
+
+struct rec {
+	int a;
+	char name[16];
+	unsigned int flag: 3;
+	unsigned int more: 5;
+	enum color c;
+	union num n;
+};
+
+struct xdp_md {
+	__u32 data;
+	__u32 data_end;
+	__u32 data_meta;
+	__u32 ingress_ifindex;
+	__u32 rx_queue_index;
+	__u32 egress_ifindex;
+};
+
+
+/* BPF kfuncs */
+#ifndef BPF_NO_KFUNC_PROTOTYPES
+#endif
+
+#ifndef BPF_NO_PRESERVE_ACCESS_INDEX
+#pragma clang attribute pop
+#endif
+
+#endif /* __VMLINUX_H__ */

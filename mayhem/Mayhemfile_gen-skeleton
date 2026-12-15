@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: gen-skeleton
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gen-skeleton/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/gen-skeleton
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,6 @@
+[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+[2] STRUCT 'task_struct' size=32 vlen=3
+	'pid' type_id=1 bits_offset=0
+	'tgid' type_id=1 bits_offset=32
+	'parent' type_id=3 bits_offset=64
+[3] PTR '(anon)' type_id=2

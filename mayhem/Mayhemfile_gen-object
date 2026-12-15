@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: gen-object
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gen-object/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/gen-object
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: bpf-object-fuzzer
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bpf-object-fuzzer/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/bpf-object-fuzzer
+    libfuzzer: true
+    timeout: 10

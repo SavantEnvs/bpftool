@@ -1,0 +1,83 @@
+[1] PTR '(anon)' type_id=3
+[2] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+[3] ARRAY '(anon)' type_id=2 index_type_id=4 nr_elems=1
+[4] INT '__ARRAY_SIZE_TYPE__' size=4 bits_offset=0 nr_bits=32 encoding=(none)
+[5] PTR '(anon)' type_id=6
+[6] ARRAY '(anon)' type_id=2 index_type_id=4 nr_elems=64
+[7] PTR '(anon)' type_id=2
+[8] PTR '(anon)' type_id=9
+[9] STRUCT 'rec' size=40 vlen=6
+	'a' type_id=2 bits_offset=0
+	'name' type_id=11 bits_offset=32
+	'flag' type_id=12 bits_offset=160 bitfield_size=3
+	'more' type_id=12 bits_offset=163 bitfield_size=5
+	'c' type_id=13 bits_offset=192
+	'n' type_id=14 bits_offset=256
+[10] INT 'char' size=1 bits_offset=0 nr_bits=8 encoding=SIGNED
+[11] ARRAY '(anon)' type_id=10 index_type_id=4 nr_elems=16
+[12] INT 'unsigned int' size=4 bits_offset=0 nr_bits=32 encoding=(none)
+[13] ENUM 'color' encoding=UNSIGNED size=4 vlen=3
+	'RED' val=1
+	'GREEN' val=2
+	'BLUE' val=4
+[14] UNION 'num' size=8 vlen=2
+	'i' type_id=2 bits_offset=0
+	'u' type_id=15 bits_offset=0
+[15] INT 'unsigned long long' size=8 bits_offset=0 nr_bits=64 encoding=(none)
+[16] STRUCT '(anon)' size=32 vlen=4
+	'type' type_id=1 bits_offset=0
+	'max_entries' type_id=5 bits_offset=64
+	'key' type_id=7 bits_offset=128
+	'value' type_id=8 bits_offset=192
+[17] VAR 'recs' type_id=16, linkage=global
+[18] PTR '(anon)' type_id=19
+[19] ARRAY '(anon)' type_id=2 index_type_id=4 nr_elems=2
+[20] PTR '(anon)' type_id=21
+[21] ARRAY '(anon)' type_id=2 index_type_id=4 nr_elems=4
+[22] PTR '(anon)' type_id=23
+[23] INT 'long' size=8 bits_offset=0 nr_bits=64 encoding=SIGNED
+[24] STRUCT '(anon)' size=32 vlen=4
+	'type' type_id=18 bits_offset=0
+	'max_entries' type_id=20 bits_offset=64
+	'key' type_id=7 bits_offset=128
+	'value' type_id=22 bits_offset=192
+[25] VAR 'counts' type_id=24, linkage=global
+[26] PTR '(anon)' type_id=0
+[27] FUNC_PROTO '(anon)' ret_type_id=2 vlen=1
+	'ctx' type_id=26
+[28] FUNC 'on_write' type_id=27 linkage=global
+[29] FUNC_PROTO '(anon)' ret_type_id=2 vlen=1
+	'x' type_id=2
+[30] FUNC 'bump' type_id=29 linkage=static
+[31] PTR '(anon)' type_id=32
+[32] STRUCT 'xdp_md' size=24 vlen=6
+	'data' type_id=33 bits_offset=0
+	'data_end' type_id=33 bits_offset=32
+	'data_meta' type_id=33 bits_offset=64
+	'ingress_ifindex' type_id=33 bits_offset=96
+	'rx_queue_index' type_id=33 bits_offset=128
+	'egress_ifindex' type_id=33 bits_offset=160
+[33] TYPEDEF '__u32' type_id=12
+[34] FUNC_PROTO '(anon)' ret_type_id=2 vlen=1
+	'ctx' type_id=31
+[35] FUNC 'pass' type_id=34 linkage=global
+[36] ARRAY '(anon)' type_id=10 index_type_id=4 nr_elems=4
+[37] VAR 'LICENSE' type_id=36, linkage=global
+[38] VAR 'counter' type_id=2, linkage=global
+[39] CONST '(anon)' type_id=40
+[40] VOLATILE '(anon)' type_id=2
+[41] VAR 'limit' type_id=39, linkage=global
+[42] VAR 'last_rec' type_id=9, linkage=global
+[43] VAR 'total' type_id=23, linkage=global
+[44] DATASEC '.bss' size=0 vlen=2
+	type_id=42 offset=0 size=40 (VAR 'last_rec')
+	type_id=43 offset=0 size=8 (VAR 'total')
+[45] DATASEC '.data' size=0 vlen=1
+	type_id=38 offset=0 size=4 (VAR 'counter')
+[46] DATASEC '.maps' size=0 vlen=2
+	type_id=17 offset=0 size=32 (VAR 'recs')
+	type_id=25 offset=0 size=32 (VAR 'counts')
+[47] DATASEC '.rodata' size=0 vlen=1
+	type_id=41 offset=0 size=4 (VAR 'limit')
+[48] DATASEC 'license' size=0 vlen=1
+	type_id=37 offset=0 size=4 (VAR 'LICENSE')

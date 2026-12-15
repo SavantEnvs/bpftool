@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: gen-min-core-btf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gen-min-core-btf/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/gen-min-core-btf
+    libfuzzer: true
+    timeout: 10

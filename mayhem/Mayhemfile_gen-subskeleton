@@ -1,0 +1,9 @@
+project: savantenvs/bpftool
+target: gen-subskeleton
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gen-subskeleton/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/bin/gen-subskeleton
+    libfuzzer: true
+    timeout: 10
